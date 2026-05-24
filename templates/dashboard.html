@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="dashboard">
+
+<div class="topbar">
+<h1>🎯 SkillTrack Pro</h1>
+<a href="/logout">Logout</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+{% if messages %}
+{% for category,message in messages %}
+<div class="alert {{ category }}">
+{{ message }}
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+
+<div class="score">
+Resume Score : {{ score }}
+</div>
+
+<div class="grid">
+
+<div class="card">
+
+<h2>Skills</h2>
+
+<form method="POST">
+<input type="text" name="skill" placeholder="Add Skill" required>
+<button name="action" value="skill">Add</button>
+</form>
+
+{% for s in skills %}
+<p>{{ s.name }}
+<a href="/delete/skill/{{ s.id }}">Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+<div class="card">
+
+<h2>Projects</h2>
+
+<form method="POST">
+<input type="text" name="project" placeholder="Project Name" required>
+<input type="text" name="project_status" placeholder="Status" required>
+<button name="action" value="project">Add</button>
+</form>
+
+{% for p in projects %}
+<p>{{ p.title }} - {{ p.status }}
+<a href="/delete/project/{{ p.id }}">Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+<div class="card">
+
+<h2>Internships</h2>
+
+<form method="POST">
+<input type="text" name="company" placeholder="Company" required>
+<input type="text" name="intern_status" placeholder="Status" required>
+<button name="action" value="internship">Add</button>
+</form>
+
+{% for i in internships %}
+<p>{{ i.company }} - {{ i.status }}
+<a href="/delete/internship/{{ i.id }}">Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+<div class="card">
+
+<h2>Career Notes</h2>
+
+<form method="POST">
+<input type="text" name="note" placeholder="Add Note" required>
+<button name="action" value="note">Add</button>
+</form>
+
+{% for n in notes %}
+<p>{{ n.text }}
+<a href="/delete/note/{{ n.id }}">Delete</a>
+</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
