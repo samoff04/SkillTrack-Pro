@@ -158,7 +158,7 @@ SkillTrack-Pro/
 ## Clone Repository
 
 ```bash
-git clone <repo-link>
+git clone https://github.com/samoff04/SkillTrack-Pro.git
 ```
 
 ## Open Project
