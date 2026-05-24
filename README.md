@@ -141,8 +141,6 @@ SkillTrack-Pro/
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
-├── LICENSE
-│
 ├── templates/
 │   ├── login.html
 │   └── dashboard.html
