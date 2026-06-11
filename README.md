@@ -18,7 +18,7 @@ The platform combines authentication, database storage, CRUD functionality and a
 
 Students often manage skills, projects, internship applications and career goals across scattered platforms such as notes, spreadsheets or memory, making it difficult to stay organized and track progress.
 
-SkillTrack-Pro solves this problem by providing a centralized career dashboard where students can monitor and manage their professional growth.
+SkillTrack solves this problem by providing a centralized career dashboard where students can monitor and manage their professional growth.
 
 ---
 
@@ -89,7 +89,7 @@ Users can manage project progress.
 Example:
 
 - Weather App — Completed
-- SkillTrack-Pro — In Progress
+- SkillTrack — In Progress
 
 ---
 
@@ -121,7 +121,7 @@ Examples:
 
 ## 6. Resume Score
 
-SkillTrack-Pro calculates a career readiness score using:
+SkillTrack calculates a career readiness score using:
 
 - skills
 - projects
@@ -156,7 +156,7 @@ SkillTrack/
 ## Clone Repository
 
 ```bash
-git clone <repo-link>
+git clone https://github.com/samoff04/SkillTrack.git
 ```
 
 ## Open Project
