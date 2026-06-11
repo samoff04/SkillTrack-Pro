@@ -1,6 +1,6 @@
-# SkillTrack-Pro
+# SkillTrack
 
-SkillTrack-Pro is a Flask-based career management dashboard designed to help students organize and track their career progress in one place.
+SkillTrack is a Flask-based career management dashboard designed to help students organize and track their career progress in one place.
 
 It allows users to manage:
 
@@ -135,7 +135,7 @@ This helps users visualize progress and stay motivated.
 # Project Structure
 
 ```text
-SkillTrack-Pro/
+SkillTrack/
 │
 ├── app.py
 ├── requirements.txt
@@ -156,13 +156,13 @@ SkillTrack-Pro/
 ## Clone Repository
 
 ```bash
-git clone https://github.com/samoff04/SkillTrack-Pro.git
+git clone <repo-link>
 ```
 
 ## Open Project
 
 ```bash
-cd SkillTrack-Pro
+cd SkillTrack
 ```
 
 ## Install Dependencies
