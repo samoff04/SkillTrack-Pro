@@ -24,17 +24,21 @@ SkillTrack solves this problem by providing a centralized career dashboard where
 
 # Features
 
-✅ User Authentication  
-✅ Secure Password Hashing  
-✅ Skill Tracking System  
-✅ Project Tracker  
-✅ Internship Application Tracker  
-✅ Career Notes Section  
-✅ Resume Progress Score  
-✅ SQLite Database Integration  
-✅ Flash Notifications  
-✅ Modern UI with Animations  
-✅ CRUD Operations  
+- User Authentication  
+- Secure Password Hashing  
+- Skill Tracking System  
+- Project Tracker  
+- Internship Application Tracker  
+- Career Notes Section  
+- Resume Progress Score  
+- Flash Notifications  
+
+---
+
+# Overview
+
+![alt text](images/image.png)
+![alt text](images/image-1.png)
 
 ---
 
@@ -226,5 +230,4 @@ Potential upgrades:
 - Charts and Analytics
 - Dark Mode
 - PostgreSQL Integration
-- Cloud Deployment
 - Mobile Responsive Design
