@@ -14,7 +14,7 @@ The platform combines authentication, database storage, CRUD functionality and a
 
 ---
 
-# Problem Statement
+## Problem Statement
 
 Students often manage skills, projects, internship applications and career goals across scattered platforms such as notes, spreadsheets or memory, making it difficult to stay organized and track progress.
 
@@ -22,7 +22,7 @@ SkillTrack solves this problem by providing a centralized career dashboard where
 
 ---
 
-# Features
+## Features
 
 - User Authentication  
 - Secure Password Hashing  
@@ -35,30 +35,30 @@ SkillTrack solves this problem by providing a centralized career dashboard where
 
 ---
 
-# Overview
+## Overview
 
 ![alt text](images/image.png)
 ![alt text](images/image-1.png)
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-## Backend
+### Backend
 - Python
 - Flask
 - Flask-SQLAlchemy
 - SQLite
 
-## Frontend
+### Frontend
 - HTML
 - CSS
 
 ---
 
-# How It Works
+## How It Works
 
-## 1. User Authentication
+### 1. User Authentication
 
 Users can:
 
@@ -70,7 +70,7 @@ Passwords are hashed before storage to improve security.
 
 ---
 
-## 2. Skill Tracker
+### 2. Skill Tracker
 
 Users can:
 
@@ -86,7 +86,7 @@ Examples:
 
 ---
 
-## 3. Project Tracker
+### 3. Project Tracker
 
 Users can manage project progress.
 
@@ -97,7 +97,7 @@ Example:
 
 ---
 
-## 4. Internship Tracker
+### 4. Internship Tracker
 
 Users can track internship applications and status.
 
@@ -108,7 +108,7 @@ Examples:
 
 ---
 
-## 5. Career Notes
+### 5. Career Notes
 
 Users can save:
 
@@ -123,7 +123,7 @@ Examples:
 
 ---
 
-## 6. Resume Score
+### 6. Resume Score
 
 SkillTrack calculates a career readiness score using:
 
@@ -136,7 +136,7 @@ This helps users visualize progress and stay motivated.
 
 ---
 
-# Project Structure
+## Project Structure
 
 ```text
 SkillTrack/
@@ -155,27 +155,27 @@ SkillTrack/
 
 ---
 
-# Installation
+## Installation
 
-## Clone Repository
+### Clone Repository
 
 ```bash
 git clone https://github.com/samoff04/SkillTrack.git
 ```
 
-## Open Project
+### Open Project
 
 ```bash
 cd SkillTrack
 ```
 
-## Install Dependencies
+### Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Run Application
+### Run Application
 
 ```bash
 python app.py
@@ -189,7 +189,7 @@ http://127.0.0.1:5000
 
 ---
 
-# Application Screens
+## Application Screens
 
 The application includes:
 
@@ -204,7 +204,7 @@ The application includes:
 
 ---
 
-# Concepts Used
+## Concepts Used
 
 This project demonstrates:
 
@@ -221,7 +221,7 @@ This project demonstrates:
 
 ---
 
-# Future Improvements
+## Future Improvements
 
 Potential upgrades:
 
@@ -231,3 +231,9 @@ Potential upgrades:
 - Dark Mode
 - PostgreSQL Integration
 - Mobile Responsive Design
+
+---
+
+## Author
+
+Samarth Varshney
