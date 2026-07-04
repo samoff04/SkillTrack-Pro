@@ -1,107 +1,263 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillTrack — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 
 <div class="dashboard">
 
-<div class="topbar">
-<h1>SkillTrack</h1>
-<a href="/logout">Logout</a>
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark small">
+        <svg width="20" height="20" viewBox="0 0 26 26" fill="none">
+          <circle cx="13" cy="13" r="11" stroke="currentColor" stroke-width="2"/>
+          <path d="M13 6.5V13L17 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="brand-name">SkillTrack</span>
+    </div>
+
+    <div class="topbar-right">
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+        <span class="theme-toggle-icon">◐</span>
+      </button>
+      <div class="avatar" title="{{ username }}">{{ username[0]|upper }}</div>
+      <span class="username">{{ username }}</span>
+      <a href="/logout" class="btn btn-ghost btn-sm">Logout</a>
+    </div>
+  </div>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <div class="hero-row">
+
+    <div class="card gauge-card">
+      <div class="gauge" id="gauge" style="--pct:0">
+        <div class="gauge-inner">
+          <span class="gauge-value" id="gaugeValue">0</span>
+          <span class="gauge-label">Readiness Score</span>
+        </div>
+      </div>
+      <p class="gauge-hint">10 · skill &nbsp;15 · project &nbsp;20 · internship &nbsp;5 · note</p>
+    </div>
+
+    <div class="card breakdown-card">
+      <h2 class="card-title">Progress Breakdown</h2>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <span class="bar-label">Skills</span>
+          <div class="bar-track"><div class="bar-fill" data-count="{{ chart_data.skills }}" style="background:var(--accent)"></div></div>
+          <span class="bar-count">{{ chart_data.skills }}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Projects</span>
+          <div class="bar-track"><div class="bar-fill" data-count="{{ chart_data.projects }}" style="background:var(--accent-2)"></div></div>
+          <span class="bar-count">{{ chart_data.projects }}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Internships</span>
+          <div class="bar-track"><div class="bar-fill" data-count="{{ chart_data.internships }}" style="background:#8B7CF6"></div></div>
+          <span class="bar-count">{{ chart_data.internships }}</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Notes</span>
+          <div class="bar-track"><div class="bar-fill" data-count="{{ chart_data.notes }}" style="background:var(--muted)"></div></div>
+          <span class="bar-count">{{ chart_data.notes }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card ai-card">
+      <h2 class="card-title">AI Career Insights</h2>
+      <p class="card-hint">Get a quick read on strengths, gaps and next steps.</p>
+      <div class="ai-input-row">
+        <input type="text" id="targetRole" placeholder="Target role (optional) e.g. Frontend Developer">
+        <button id="aiBtn" class="btn btn-primary btn-sm" type="button">Analyze</button>
+      </div>
+      <div id="aiOutput" class="ai-output"></div>
+    </div>
+
+  </div>
+
+  <div class="grid">
+
+    <div class="card">
+      <h2 class="card-title">Skills</h2>
+      <form method="POST" class="inline-form">
+        <input type="text" name="skill" placeholder="Add a skill" required>
+        <button name="action" value="skill" class="btn btn-primary btn-sm">Add</button>
+      </form>
+      <ul class="item-list">
+        {% for s in skills %}
+        <li>
+          <span>{{ s.name }}</span>
+          <a href="/delete/skill/{{ s.id }}" class="delete-link" aria-label="Delete">✕</a>
+        </li>
+        {% else %}
+        <li class="empty">No skills logged yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Projects</h2>
+      <form method="POST" class="inline-form">
+        <input type="text" name="project" placeholder="Project name" required>
+        <input type="text" name="project_status" placeholder="Status" required>
+        <button name="action" value="project" class="btn btn-primary btn-sm">Add</button>
+      </form>
+      <ul class="item-list">
+        {% for p in projects %}
+        <li>
+          <span>{{ p.title }} <em class="tag">{{ p.status }}</em></span>
+          <a href="/delete/project/{{ p.id }}" class="delete-link" aria-label="Delete">✕</a>
+        </li>
+        {% else %}
+        <li class="empty">No projects logged yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Career Notes</h2>
+      <form method="POST" class="inline-form">
+        <input type="text" name="note" placeholder="Add a note" required>
+        <button name="action" value="note" class="btn btn-primary btn-sm">Add</button>
+      </form>
+      <ul class="item-list">
+        {% for n in notes %}
+        <li>
+          <span>{{ n.text }}</span>
+          <a href="/delete/note/{{ n.id }}" class="delete-link" aria-label="Delete">✕</a>
+        </li>
+        {% else %}
+        <li class="empty">No notes yet.</li>
+        {% endfor %}
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="card pipeline-card">
+    <h2 class="card-title">Internship Pipeline</h2>
+    <form method="POST" class="inline-form pipeline-form">
+      <input type="text" name="company" placeholder="Company" required>
+      <select name="intern_status" required>
+        {% for st in internship_statuses %}
+        <option value="{{ st }}">{{ st }}</option>
+        {% endfor %}
+      </select>
+      <button name="action" value="internship" class="btn btn-primary btn-sm">Add</button>
+    </form>
+
+    <div class="kanban">
+      {% for status in internship_statuses %}
+      <div class="kanban-col">
+        <div class="kanban-head">
+          <span class="dot dot-{{ status|lower }}"></span>{{ status }}
+          <span class="kanban-count">{{ pipeline[status]|length }}</span>
+        </div>
+        {% for i in pipeline[status] %}
+        <div class="kanban-item">
+          <span>{{ i.company }}</span>
+          <a href="/delete/internship/{{ i.id }}" class="delete-link" aria-label="Delete">✕</a>
+        </div>
+        {% else %}
+        <div class="kanban-empty">—</div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category,message in messages %}
-<div class="alert {{ category }}">
-{{ message }}
-</div>
-{% endfor %}
-{% endif %}
-{% endwith %}
+<script>
+(function () {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('skilltrack-theme') || 'dark';
+  root.setAttribute('data-theme', saved);
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('skilltrack-theme', next);
+  });
 
-<div class="score">
-Resume Score : {{ score }}
-</div>
+  const score = {{ score }};
+  const pct = Math.min(score, 100);
+  const gauge = document.getElementById('gauge');
+  const gaugeValue = document.getElementById('gaugeValue');
+  let current = 0;
+  const step = () => {
+    current += Math.max(1, (pct - current) / 8);
+    if (current >= pct) current = pct;
+    gauge.style.setProperty('--pct', current);
+    gaugeValue.textContent = Math.round((current / 100) * score);
+    if (current < pct) requestAnimationFrame(step);
+    else gaugeValue.textContent = score;
+  };
+  requestAnimationFrame(step);
 
-<div class="grid">
+  const bars = document.querySelectorAll('.bar-fill');
+  const maxCount = Math.max(1, ...Array.from(bars).map(b => Number(b.dataset.count)));
+  bars.forEach(b => {
+    const width = (Number(b.dataset.count) / maxCount) * 100;
+    requestAnimationFrame(() => { b.style.width = width + '%'; });
+  });
 
-<div class="card">
+  document.getElementById('aiBtn').addEventListener('click', async function () {
+    const btn = this;
+    const output = document.getElementById('aiOutput');
+    const targetRole = document.getElementById('targetRole').value;
+    btn.disabled = true;
+    btn.textContent = 'Analyzing…';
+    output.innerHTML = '<p class="ai-loading">Reading your skills, projects and internships…</p>';
 
-<h2>Skills</h2>
+    try {
+      const res = await fetch('/ai/insights', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ target_role: targetRole })
+      });
+      const data = await res.json();
 
-<form method="POST">
-<input type="text" name="skill" placeholder="Add Skill" required>
-<button name="action" value="skill">Add</button>
-</form>
-
-{% for s in skills %}
-<p>{{ s.name }}
-<a href="/delete/skill/{{ s.id }}">Delete</a>
-</p>
-{% endfor %}
-
-</div>
-
-<div class="card">
-
-<h2>Projects</h2>
-
-<form method="POST">
-<input type="text" name="project" placeholder="Project Name" required>
-<input type="text" name="project_status" placeholder="Status" required>
-<button name="action" value="project">Add</button>
-</form>
-
-{% for p in projects %}
-<p>{{ p.title }} - {{ p.status }}
-<a href="/delete/project/{{ p.id }}">Delete</a>
-</p>
-{% endfor %}
-
-</div>
-
-<div class="card">
-
-<h2>Internships</h2>
-
-<form method="POST">
-<input type="text" name="company" placeholder="Company" required>
-<input type="text" name="intern_status" placeholder="Status" required>
-<button name="action" value="internship">Add</button>
-</form>
-
-{% for i in internships %}
-<p>{{ i.company }} - {{ i.status }}
-<a href="/delete/internship/{{ i.id }}">Delete</a>
-</p>
-{% endfor %}
-
-</div>
-
-<div class="card">
-
-<h2>Career Notes</h2>
-
-<form method="POST">
-<input type="text" name="note" placeholder="Add Note" required>
-<button name="action" value="note">Add</button>
-</form>
-
-{% for n in notes %}
-<p>{{ n.text }}
-<a href="/delete/note/{{ n.id }}">Delete</a>
-</p>
-{% endfor %}
-
-</div>
-
-</div>
-
-</div>
+      const list = (arr) => arr.map(x => `<li>${x}</li>`).join('');
+      output.innerHTML = `
+        <div class="ai-section">
+          <h3>Strengths</h3>
+          <ul>${list(data.strengths)}</ul>
+        </div>
+        <div class="ai-section">
+          <h3>Gaps</h3>
+          <ul>${list(data.gaps)}</ul>
+        </div>
+        <div class="ai-section">
+          <h3>Next Steps</h3>
+          <ul>${list(data.next_steps)}</ul>
+        </div>
+        <p class="ai-source">${data.source === 'ai' ? 'Generated by Claude' : 'Built-in analysis'}</p>
+      `;
+    } catch (e) {
+      output.innerHTML = '<p class="ai-error">Could not load insights. Try again.</p>';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Analyze';
+    }
+  });
+})();
+</script>
 
 </body>
 </html>

@@ -1,140 +1,25 @@
 # SkillTrack
 
-SkillTrack is a Flask-based career management dashboard designed to help students organize and track their career progress in one place.
-
-It allows users to manage:
-
-- Skills
-- Projects
-- Internship Applications
-- Career Notes
-- Resume Progress Score
-
-The platform combines authentication, database storage, CRUD functionality and a modern user interface to create a centralized productivity system for career development.
-
----
+SkillTrack is a Flask-based career management dashboard that helps students organize and track their career progress in one centralized place — skills, projects, internship applications, career notes, resume readiness score, and AI-powered career insights — instead of scattering them across notes, spreadsheets, or memory.
 
 ## Problem Statement
 
-Students often manage skills, projects, internship applications and career goals across scattered platforms such as notes, spreadsheets or memory, making it difficult to stay organized and track progress.
-
-SkillTrack solves this problem by providing a centralized career dashboard where students can monitor and manage their professional growth.
-
----
+Students often manage skills, projects, internship applications, and career goals across scattered platforms, making it difficult to stay organized and track progress. SkillTrack solves this by providing a single dashboard to monitor, manage, and get intelligent feedback on professional growth.
 
 ## Features
 
-- User Authentication  
-- Secure Password Hashing  
-- Skill Tracking System  
-- Project Tracker  
-- Internship Application Tracker  
-- Career Notes Section  
-- Resume Progress Score  
-- Flash Notifications  
-
----
+User authentication (register/login/logout) with secure password hashing · skill tracker · project tracker · internship application pipeline (Kanban-style, grouped by Applied/Interviewing/Offer/Rejected) · career notes · animated resume readiness score (circular gauge) · animated progress breakdown chart · AI career insights (strengths, gaps, next steps via Claude, with automatic rule-based fallback if no API key is set) · light/dark theme toggle persisted per browser · auto-generated user avatar · flash notifications · per-user data isolation on all delete actions · secrets kept out of source code via `.env`.
 
 ## Overview
 
-![alt text](images/image.png)
-![alt text](images/image-1.png)
-
----
+![alt text](docs/image.png)
+![alt text](docs/image-1.png)
+![alt text](docs/image-2.png)
 
 ## Tech Stack
 
-### Backend
-- Python
-- Flask
-- Flask-SQLAlchemy
-- SQLite
-
-### Frontend
-- HTML
-- CSS
-
----
-
-## How It Works
-
-### 1. User Authentication
-
-Users can:
-
-- Register
-- Login
-- Logout
-
-Passwords are hashed before storage to improve security.
-
----
-
-### 2. Skill Tracker
-
-Users can:
-
-- Add skills
-- View skills
-- Delete skills
-
-Examples:
-
-- Python
-- SQL
-- Flask
-
----
-
-### 3. Project Tracker
-
-Users can manage project progress.
-
-Example:
-
-- Weather App — Completed
-- SkillTrack — In Progress
-
----
-
-### 4. Internship Tracker
-
-Users can track internship applications and status.
-
-Examples:
-
-- BlackRock — Applied
-- Deloitte — Interview
-
----
-
-### 5. Career Notes
-
-Users can save:
-
-- learning goals
-- reminders
-- career tasks
-
-Examples:
-
-- Learn SQL Joins
-- Apply to 5 internships
-
----
-
-### 6. Resume Score
-
-SkillTrack calculates a career readiness score using:
-
-- skills
-- projects
-- internships
-- notes
-
-This helps users visualize progress and stay motivated.
-
----
+**Backend:** Python, Flask, Flask-SQLAlchemy, SQLite, python-dotenv, Anthropic API (optional)
+**Frontend:** HTML, CSS (custom properties for theming, no framework), vanilla JavaScript
 
 ## Project Structure
 
@@ -143,96 +28,44 @@ SkillTrack/
 │
 ├── app.py
 ├── requirements.txt
+├── .env                 
+├── .env.example         
 ├── .gitignore
 ├── README.md
+├── docs/
 ├── templates/
 │   ├── login.html
 │   └── dashboard.html
-│
 └── static/
     └── style.css
 ```
 
----
-
 ## Installation
-
-### Clone Repository
 
 ```bash
 git clone https://github.com/samoff04/SkillTrack.git
-```
-
-### Open Project
-
-```bash
 cd SkillTrack
-```
-
-### Install Dependencies
-
-```bash
 pip install -r requirements.txt
+cp .env.example .env
 ```
 
-### Run Application
+Run the app:
 
 ```bash
 python app.py
 ```
 
-Open:
+Then open `http://127.0.0.1:5000`.
 
-```text
-http://127.0.0.1:5000
-```
+## How It Works
 
----
+**Skill Tracker** — add, view, and delete skills (e.g. Python, SQL, Flask).
+**Project Tracker** — track projects with a custom status (e.g. Weather App — Completed).
+**Internship Pipeline** — applications grouped into four columns (Applied, Interviewing, Offer, Rejected) so the state of a job search is visible at a glance.
+**Career Notes** — save learning goals, reminders, and tasks (e.g. "Apply to 5 internships").
+**Resume Readiness Score** — calculated from skills, projects, internships, and notes, shown as an animated gauge with a breakdown chart of contributing factors.
+**AI Career Insights** — enter an optional target role and click Analyze; SkillTrack sends your logged skills, projects, and internships to Claude and returns strengths, gaps, and next steps. If no API key is configured or the call fails, it automatically falls back to a built-in rule-based analysis — the feature never breaks the app.
 
-## Application Screens
-
-The application includes:
-
-- Login / Register Page
-- Dashboard
-- Skill Tracker
-- Project Tracker
-- Internship Tracker
-- Career Notes
-- Resume Score Section
-- Animated Notifications
-
----
-
-## Concepts Used
-
-This project demonstrates:
-
-- Flask Routing
-- Templates (Jinja2)
-- Authentication
-- Sessions
-- Password Hashing
-- SQLAlchemy ORM
-- SQLite Database
-- CRUD Operations
-- Flash Messages
-- UI Styling and Animations
-
----
-
-## Future Improvements
-
-Potential upgrades:
-
-- Email Verification
-- Profile System
-- Charts and Analytics
-- Dark Mode
-- PostgreSQL Integration
-- Mobile Responsive Design
-
----
 
 ## Author
 

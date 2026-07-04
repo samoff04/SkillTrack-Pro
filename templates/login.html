@@ -1,47 +1,79 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>SkillTrack</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillTrack — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
+<body class="auth-body">
 
-<div class="container">
-
-<div class="card">
-
-<h1>SkillTrack</h1>
-<p class="subtitle">Career Management Dashboard</p>
-
-{% with messages = get_flashed_messages(with_categories=true) %}
-{% if messages %}
-{% for category,message in messages %}
-<div class="alert {{ category }}">
-{{ message }}
-</div>
-{% endfor %}
-{% endif %}
-{% endwith %}
-
-<form method="POST">
-
-<input type="text" name="username" placeholder="Username" required>
-
-<input type="password" name="password" placeholder="Password" required>
-
-<button name="action" value="login" class="btn">
-Login
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle theme">
+  <span class="theme-toggle-icon">◐</span>
 </button>
 
-<button name="action" value="register" class="btn secondary">
-Register
-</button>
+<div class="auth-wrap">
 
-</form>
+  <div class="auth-brand">
+    <div class="brand-mark">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="11" stroke="currentColor" stroke-width="2"/>
+        <path d="M13 6.5V13L17 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">SkillTrack</div>
+      <div class="brand-tag">Career progress, in one instrument panel</div>
+    </div>
+  </div>
+
+  <div class="card auth-card">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-subtitle">Track skills, projects and applications from one dashboard.</p>
+
+    <form method="POST" class="auth-form">
+      <label class="field-label" for="username">Username</label>
+      <input id="username" type="text" name="username" placeholder="e.g. your_username" autocomplete="username" required>
+
+      <label class="field-label" for="password">Password</label>
+      <input id="password" type="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+
+      <div class="auth-actions">
+        <button name="action" value="login" class="btn btn-primary">Log In</button>
+        <button name="action" value="register" class="btn btn-ghost">Create Account</button>
+      </div>
+    </form>
+
+  </div>
+
+  <p class="auth-footnote">Your data stays local to this app · No spreadsheets, no scattered notes</p>
 
 </div>
 
-</div>
+<script>
+(function () {
+  const root = document.documentElement;
+  const saved = localStorage.getItem('skilltrack-theme') || 'dark';
+  root.setAttribute('data-theme', saved);
 
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    const current = root.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('skilltrack-theme', next);
+  });
+})();
+</script>
 </body>
 </html>
